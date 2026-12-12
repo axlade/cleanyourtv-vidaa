@@ -6,7 +6,7 @@ Copie de [cleanyourtv-vidaa](https://github.com/gilbertmsipha/cleanyourtv-vidaa)
 - un **dock de 5 applis** (Netflix · YouTube sans pub · Prime Video · Disney+ · Canal+) et une grille de 5 colonnes ;
 - **retour automatique sur l'accueil** : quand la télé repasse sur l'accueil VIDAA (en quittant Canal+, Disney+, TF1+…, ou avec la touche Home), le relais rouvre l'accueil. La télé l'annonce sur le sujet MQTT `/remoteapp/mobile/broadcast/ui_service/state` (`{"statetype":"remote_launcher"}`). Pour aller sur VIDAA : bouton « VIDAA » en haut de l'accueil → « Aller à l'accueil VIDAA ». Pour couper ce retour seul : `"takeover_on_vidaa_home": false` dans `config.json` ;
 - **design épuré** : grosse horloge au centre, une rangée de 5 icônes rondes, toutes les applis une flèche plus bas ;
-- **fond « film ou série du moment »** : chaque matin, une tâche GitHub du dépôt `tv-accueil` (`.github/workflows/fonds.yml`) écrit `fonds.json` avec la clé TMDB du secret `TMDB_TOKEN` ; l'accueil en prend une image au hasard à chaque ouverture ;
+- **fond « série »** : chaque matin, une tâche GitHub du dépôt `tv-accueil` (`.github/workflows/fonds.yml`, script `.github/fonds.py`) écrit `fonds.json` : des images de séries connues et des nouveautés des grandes plateformes, prises sur TVmaze (sans compte). Avec un secret `TMDB_TOKEN`, ce serait les films et séries tendance de TMDB. L'accueil en prend une au hasard à chaque ouverture ;
 - la page publiée sur GitHub Pages : https://axlade.github.io/tv-accueil/ (dépôt `axlade/tv-accueil`).
 
 Testé sur une Hisense 43A7LE, VIDAA, firmware 09.6010.260707, décembre 2026.
