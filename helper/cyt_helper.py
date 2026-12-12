@@ -956,9 +956,11 @@ class HomeWatch(threading.Thread):
             return
         if not CONFIG.get("takeover_on_vidaa_home", True):
             return
-        time.sleep(1.5)   # the TV may say this while it switches off: only a TV still on gets the launcher
+        # Right away: VIDAA's home is already on screen. A TV switching off has closed its remote port: leave it be.
+        t = time.time()
         if self.tv_up(client.Session.load().host):
             self.open_launcher("back on VIDAA's home")
+            log(f"launcher asked for {int((time.time() - t) * 1000)} ms after VIDAA's home showed")
 
     @staticmethod
     def open_launcher(why: str):
