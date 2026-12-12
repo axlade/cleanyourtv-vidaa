@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1920, height=1080">
-<title>Live TV</title>
+<title>TV en direct</title>
 <style>
   @font-face { font-family: Outfit; src: url(../fonts/outfit.ttf) format("truetype"); font-weight: 100 900; }
   html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; color: #fff;
@@ -52,10 +52,10 @@
 <div id="center"><div class="spin"></div></div>
 <div id="banner"><div id="bNo"></div><img id="bLogo" alt=""><div><div id="bName"></div><div id="bSub"></div></div></div>
 <div id="guide">
-  <div id="head">Live TV<span>Free channels</span></div>
+  <div id="head">TV en direct<span>Chaînes gratuites</span></div>
   <div id="cats"><div id="catsIn"></div></div>
   <div id="chans"><div id="chansIn"></div></div>
-  <div id="hint">OK: watch &nbsp;·&nbsp; Hold OK: add to / remove from Favourites &nbsp;·&nbsp; While watching: ▲▼ change channel · Back: this guide · Back from the categories: leave</div>
+  <div id="hint">OK : regarder &nbsp;·&nbsp; OK maintenu : ajouter aux / retirer des favoris &nbsp;·&nbsp; Pendant la lecture : ▲▼ changer de chaîne · Retour : ce guide · Retour depuis les catégories : quitter</div>
 </div>
 <div id="toast"></div>
 <script src="../vendor/hls.min.js"></script>
@@ -74,7 +74,7 @@
   var cur = { cat: 0, ch: 0, chan: null };
   var v = $('v'), hls = null, watchdog = 0, bannerT = 0;
 
-  function favGroup() { return { name: '★ Favourites', channels: store('tv-favs') || [] }; }
+  function favGroup() { return { name: '★ Favoris', channels: store('tv-favs') || [] }; }
   function setGroups(list) {
     // Channels that failed before go to the end of their list.
     list.forEach(function (g) { g.channels.sort(function (a, b) { return (a.dead ? 1 : 0) - (b.dead ? 1 : 0); }); });
@@ -91,7 +91,7 @@
   function failed(c, why) {
     if (cur.chan !== c) return;
     stop(); post('/api/livetv/report', { url: c.url, ok: false }); c.dead = true;
-    $('center').innerHTML = 'This channel isn’t broadcasting right now.<br><span style="font-size:26px;color:rgba(255,255,255,.5)">▲▼ for another channel · Back for the guide</span>';
+    $('center').innerHTML = 'Cette chaîne n’émet pas en ce moment.<br><span style="font-size:26px;color:rgba(255,255,255,.5)">▲▼ pour une autre chaîne · Retour pour le guide</span>';
     renderGuide();
   }
 
@@ -144,7 +144,7 @@
       });
       hls.loadSource(m.src); hls.attachMedia(v);
     }
-    v.play().catch(function () { v.muted = true; v.play().catch(function () {}); toast('Press any button for sound'); });
+    v.play().catch(function () { v.muted = true; v.play().catch(function () {}); toast('Appuyez sur une touche pour activer le son'); });
     // No picture within 12 s: try the next way, and after the last, the channel counts as off air.
     watchdog = setTimeout(function () { if (cur.chan === c && !(v.currentTime > 0)) next(c); }, 12000);
   }
@@ -198,7 +198,7 @@
       d.children[1].onerror = function () { this.style.visibility = 'hidden'; };
       box.appendChild(d);
     }
-    if (!g.channels.length) box.innerHTML = '<div class="ch" style="color:rgba(255,255,255,.45)">' + (G.cat === 0 ? 'Hold OK on a channel to add it here.' : 'No channels.') + '</div>';
+    if (!g.channels.length) box.innerHTML = '<div class="ch" style="color:rgba(255,255,255,.45)">' + (G.cat === 0 ? 'Maintenez OK sur une chaîne pour l’ajouter ici.' : 'Aucune chaîne.') + '</div>';
   }
   function openGuide() {
     G.open = true; G.cat = cur.chan ? cur.cat : (groups.length > 1 ? 1 : 0); G.ch = cur.chan ? cur.ch : 0;
@@ -211,7 +211,7 @@
     var favs = store('tv-favs') || [], had = favs.some(function (f) { return f.url === c.url; });
     favs = had ? favs.filter(function (f) { return f.url !== c.url; }) : favs.concat([{ name: c.name, url: c.url, logo: c.logo, opts: c.opts }]);
     store('tv-favs', favs); groups[0] = favGroup();
-    toast(had ? 'Removed from Favourites' : 'Added to Favourites ★');
+    toast(had ? 'Retirée des favoris' : 'Ajoutée aux favoris ★');
     if (G.cat === 0) G.ch = Math.min(G.ch, Math.max(0, groups[0].channels.length - 1));
     renderGuide();
   }
@@ -269,7 +269,7 @@
       for (var n = 0; n < groups[i].channels.length; n++) if (groups[i].channels[n].url === last.url) { tune(i, n); return; }
     }
     openGuide();
-  }, function () { $('center').textContent = 'Could not load the channel list.'; });
+  }, function () { $('center').textContent = 'Impossible de charger la liste des chaînes.'; });
 })();
 </script>
 </body>

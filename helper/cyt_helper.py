@@ -74,7 +74,7 @@ YT = extras.YouTube(CONFIG.get("youtube") or {}, ROOT / "data", log)
 LIVETV = extras.LiveTV(CONFIG.get("livetv") or {}, ROOT / "data", log)
 # Screens this helper serves itself, shown on the launcher like apps. Their ids go in config "dock" like any app's.
 PAGES = [{"appId": "cyt-yt", "name": "YouTube", "page": "/yt/", "icon": "/pages/yt.png"},
-         {"appId": "cyt-tv", "name": "Live TV", "page": "/livetv/", "icon": "/pages/livetv.png"}]
+         {"appId": "cyt-tv", "name": "TV en direct", "page": "/livetv/", "icon": "/pages/livetv.png"}]
 
 
 class TvLink:
@@ -254,7 +254,7 @@ class Apps:
             name = CONFIG.get("rename", {}).get(str(a["appId"])) or a.get("name", "").replace("▶", "").strip()
             entry = {"appId": str(a["appId"]), "name": name, "icon": f"/icon/{a['appId']}"}
             if a.get("url") == "browser":  # the launcher's Browser screen, which hands its searches to this app
-                entry.update(name="Browser", browser=True)
+                entry.update(name="Navigateur", browser=True)
             out.append(entry)
         return out
 

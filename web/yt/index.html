@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1920, height=1080">
@@ -37,7 +37,7 @@
   #search { position: absolute; inset: 0; background: #0b0b0d; z-index: 6; display: none; }
   #search.open { display: block; }
   #q { position: absolute; left: 160px; top: 130px; right: 160px; height: 96px; border-bottom: 3px solid rgba(255,255,255,.3); font-size: 56px; line-height: 96px; white-space: nowrap; overflow: hidden; }
-  #q:empty::before { content: 'Search YouTube'; color: rgba(255,255,255,.3); }
+  #q:empty::before { content: 'Rechercher sur YouTube'; color: rgba(255,255,255,.3); }
   #keys { position: absolute; left: 160px; top: 290px; }
   .key { position: absolute; height: 84px; border-radius: 14px; background: rgba(255,255,255,.08); font-size: 34px; display: flex; align-items: center; justify-content: center; transition: transform .12s; }
   .key.focus { background: #fff; color: #000; transform: scale(1.08); }
@@ -69,9 +69,9 @@
 </head>
 <body>
 <div id="top">
-  <div id="brand"><b>▶</b>YouTube<span>No ads</span></div>
-  <div class="btn" id="homeBtn">Home</div>
-  <div class="btn" id="searchBtn">🔍&nbsp; Search</div>
+  <div id="brand"><b>▶</b>YouTube<span>Sans pub</span></div>
+  <div class="btn" id="homeBtn">Accueil</div>
+  <div class="btn" id="searchBtn">🔍&nbsp; Rechercher</div>
 </div>
 <div id="rows"><div id="rowsInner"></div></div>
 <div id="msg"><div class="spin"></div></div>
@@ -144,7 +144,7 @@
   }
   function historyRow() {
     var h = (store('yt-history') || []).slice(0, 20);
-    return h.length ? [{ title: 'Continue watching', items: h }] : [];
+    return h.length ? [{ title: 'Continuer à regarder', items: h }] : [];
   }
   function showRows(list) {
     rows = list.filter(function (r) { return r.items && r.items.length; });
@@ -156,7 +156,7 @@
       r.items.forEach(function (it) { strip.appendChild(card(it)); });
       el.appendChild(strip); box.appendChild(el); rowEls.push(strip);
     });
-    $('msg').innerHTML = rows.length ? '' : 'Nothing here yet. Try Search.';
+    $('msg').innerHTML = rows.length ? '' : 'Rien à afficher pour l’instant. Essayez Rechercher.';
     focus.r = 0; focus.c = 0; focus.area = rows.length ? 'rows' : 'top'; focus.top = 1;
     render();
   }
@@ -173,18 +173,18 @@
   function loadHome() {
     $('msg').innerHTML = '<div class="spin"></div>';
     showRows(historyRow());
-    get('/api/yt/home').then(function (j) { showRows(historyRow().concat(j.rows)); }, function (e) { $('msg').textContent = 'YouTube did not answer: ' + e.message; });
+    get('/api/yt/home').then(function (j) { showRows(historyRow().concat(j.rows)); }, function (e) { $('msg').textContent = 'YouTube ne répond pas : ' + e.message; });
   }
   function doSearch(q) {
     $('msg').innerHTML = '<div class="spin"></div>'; showRows([]); $('msg').innerHTML = '<div class="spin"></div>';
     var recent = (store('yt-searches') || []).filter(function (x) { return x !== q; }); recent.unshift(q); store('yt-searches', recent.slice(0, 12));
-    get('/api/yt/search?q=' + encodeURIComponent(q)).then(function (j) { showRows([{ title: 'Results for “' + q + '”', items: j.items }]); },
-      function (e) { $('msg').textContent = 'Search failed: ' + e.message; });
+    get('/api/yt/search?q=' + encodeURIComponent(q)).then(function (j) { showRows([{ title: 'Résultats pour « ' + q + ' »', items: j.items }]); },
+      function (e) { $('msg').textContent = 'Échec de la recherche : ' + e.message; });
   }
 
   // ---------- search screen ----------
   var ROWS = ['1234567890', 'qwertyuiop', 'asdfghjkl\'', 'zxcvbnm,.-'].map(function (r) { return r.split('').map(function (c) { return { label: c, ch: c, w: 1 }; }); });
-  ROWS.push([{ label: 'Space', ch: ' ', w: 4 }, { label: '⌫', act: 'del', w: 2 }, { label: 'Clear', act: 'clear', w: 2 }, { label: 'Search', act: 'go', w: 2 }]);
+  ROWS.push([{ label: 'Espace', ch: ' ', w: 4 }, { label: '⌫', act: 'del', w: 2 }, { label: 'Effacer', act: 'clear', w: 2 }, { label: 'Rechercher', act: 'go', w: 2 }]);
   var kb = { q: '', r: 1, c: 0, area: 'keys', s: 0, list: [] }, built = false;
   function buildKeys() {
     var box = $('keys');
@@ -245,7 +245,7 @@
   }
   function paintOsd() {
     var d = P.meta ? P.meta.duration : 0, t = P.seekTarget !== null ? P.seekTarget : now();
-    $('tNow').textContent = fmt(t); $('tEnd').textContent = P.meta && P.meta.live ? 'LIVE' : d ? fmt(d) : '';
+    $('tNow').textContent = fmt(t); $('tEnd').textContent = P.meta && P.meta.live ? 'DIRECT' : d ? fmt(d) : '';
     var pct = d ? Math.min(100, t / d * 100) : 0;
     $('bar').firstChild.style.width = pct + '%'; $('bar').lastChild.style.left = pct + '%';
   }
@@ -256,7 +256,7 @@
     // SponsorBlock: skip sponsor reads, self-promotion, intros and "like and subscribe" segments.
     for (var i = 0; i < P.segs.length; i++) {
       var s = P.segs[i];
-      if (!s.done && t >= s.segment[0] && t < s.segment[1] - 1) { s.done = true; toast('Skipped ' + (s.category === 'sponsor' ? 'sponsor' : s.category.replace('selfpromo', 'self-promotion'))); seekTo(s.segment[1]); return; }
+      if (!s.done && t >= s.segment[0] && t < s.segment[1] - 1) { s.done = true; toast('Séquence passée : ' + (s.category === 'sponsor' ? 'sponsor' : s.category.replace('selfpromo', 'autopromo'))); seekTo(s.segment[1]); return; }
     }
     if (P.meta && !P.meta.live && P.playing && Math.floor(t) % 5 === 0) savePos(t);
   }, 500);
@@ -274,7 +274,7 @@
     P.offset = t; P.seekTarget = null;
     $('center').innerHTML = '<div class="spin"></div>';
     v.src = '/yt/stream?id=' + P.id + '&t=' + Math.floor(t) + '&c=' + CAPS.codecs.join(',') + '&h=' + CAPS.height;
-    v.play().catch(function () { v.muted = true; v.play().catch(function () {}); toast('Press any button for sound'); });
+    v.play().catch(function () { v.muted = true; v.play().catch(function () {}); toast('Appuyez sur une touche pour activer le son'); });
   }
   function seekTo(t) {
     if (!P.meta || P.meta.live) return;
@@ -290,13 +290,13 @@
       if (P.id !== it.id) return;
       P.meta = m; remember(m);
       $('osdTitle').textContent = m.title; $('osdSub').textContent = m.channel;
-      $('badge').textContent = (m.live ? 'LIVE · ' : '') + m.height + 'p' + (m.fps > 30 ? m.fps : '') + ' · ' + ({ av01: 'AV1', vp9: 'VP9', avc1: 'H.264' }[m.codec] || m.codec);
+      $('badge').textContent = (m.live ? 'DIRECT · ' : '') + m.height + 'p' + (m.fps > 30 ? m.fps : '') + ' · ' + ({ av01: 'AV1', vp9: 'VP9', avc1: 'H.264' }[m.codec] || m.codec);
       var resume = (store('yt-pos') || {})[it.id] || 0;
       startAt(resume > 10 ? resume - 3 : 0);
-      if (resume > 10) toast('Resuming at ' + fmt(resume));
+      if (resume > 10) toast('Reprise à ' + fmt(resume));
       fetch('https://sponsor.ajay.app/api/skipSegments?videoID=' + it.id + '&categories=' + encodeURIComponent('["sponsor","selfpromo","interaction","intro","outro"]'))
         .then(function (r) { return r.ok ? r.json() : []; }).then(function (s) { if (P.id === it.id) P.segs = s || []; }, function () {});
-    }, function (e) { $('center').textContent = 'This video can’t be played: ' + e.message; });
+    }, function (e) { $('center').textContent = 'Impossible de lire cette vidéo : ' + e.message; });
   }
   v.addEventListener('playing', function () { P.playing = true; $('center').innerHTML = ''; showOsd(); });
   v.addEventListener('waiting', function () { $('center').innerHTML = '<div class="spin"></div>'; });
@@ -308,10 +308,10 @@
       P.retried = true;
       post('/api/yt/log', { msg: 'playback error ' + (v.error && v.error.code) + ' with ' + CAPS.codecs.join(',') + '; falling back to H.264' });
       CAPS.codecs = ['avc1']; CAPS.height = CAPS.max = 1080; store('yt-quality', 1080);
-      toast('Switching to 1080p (this TV could not play 4K here)');
+      toast('Passage en 1080p (cette TV n’a pas pu lire la 4K ici)');
       startAt(now()); return;
     }
-    $('center').textContent = 'Playback stopped. Press OK to retry.';
+    $('center').textContent = 'Lecture interrompue. Appuyez sur OK pour réessayer.';
   });
   v.addEventListener('ended', function () {
     if (P.meta && P.meta.live) return;
@@ -326,12 +326,12 @@
     P.id = null; $('player').classList.remove('open');
     focus.area = rows.length ? 'rows' : 'top';
     // refresh the progress bars on the cards
-    if (rows.length && rows[0].title === 'Continue watching') { var keep = rows.slice(1); showRows(historyRow().concat(keep)); } else render();
+    if (rows.length && rows[0].title === 'Continuer à regarder') { var keep = rows.slice(1); showRows(historyRow().concat(keep)); } else render();
   }
   function playerKey(k) {
     if (k === 8 || k === 461 || k === 27 || k === 413) { closePlayer(); return; }
     if (k === 13 || k === 415 || k === 19 || k === 10252) {
-      if ($('center').textContent.indexOf('retry') >= 0) { startAt(now()); return; }
+      if ($('center').textContent.indexOf('réessayer') >= 0) { startAt(now()); return; }
       if (P.seekTarget !== null) { clearTimeout(P.seekT); seekTo(P.seekTarget); return; }
       if (v.paused) v.play(); else v.pause();
       showOsd(); return;
@@ -354,8 +354,8 @@
       var i = steps.indexOf(CAPS.height);
       CAPS.height = steps[(i + 1) % steps.length];
       store('yt-quality', CAPS.height === steps[0] ? null : CAPS.height);
-      toast('Quality: up to ' + (CAPS.height === 2160 ? '4K' : CAPS.height + 'p'));
-      $('badge').textContent = 'up to ' + CAPS.height + 'p';
+      toast('Qualité : jusqu’à ' + (CAPS.height === 2160 ? '4K' : CAPS.height + 'p'));
+      $('badge').textContent = 'jusqu’à ' + CAPS.height + 'p';
       startAt(now()); showOsd(); return;
     }
     if (k === 38 || k === 40) showOsd();

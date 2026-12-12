@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1920, initial-scale=1">
-<title>Home</title>
+<title>Accueil</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200..600&display=swap">
 <style>
   /* Sizes are the Android launcher's dp values doubled: this TV's page is 1920 x 1080 at 1:1. */
@@ -11,7 +11,7 @@
   @font-face { font-family: OutfitLocal; src: url(fonts/outfit.ttf) format("truetype"); font-weight: 100 900; }
 
   :root {
-    --tile-w: 360px; --tile-h: 202px; --tile-r: 32px; --pitch: 423px;
+    --tile-w: 286px; --tile-h: 160px; --tile-r: 26px; --pitch: 336px;
     --band-pad: 28px; --dock-top: 698px;
   }
   html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
@@ -50,7 +50,7 @@
           white-space: nowrap; transition: opacity .3s ease; }
   #hero.hidden { opacity: 0; }
 
-  #band { position: absolute; left: 117px; width: 1686px; top: var(--dock-top); height: calc(var(--tile-h) + 2 * var(--band-pad));
+  #band { position: absolute; left: 117px; width: 1690px; top: var(--dock-top); height: calc(var(--tile-h) + 2 * var(--band-pad));
           border-radius: calc(var(--tile-r) + var(--band-pad)); background: #141416; border: 2px solid rgba(255,255,255,.12); box-sizing: border-box; }
 
   .tile { position: absolute; width: var(--tile-w); height: var(--tile-h); border-radius: var(--tile-r); overflow: hidden;
@@ -61,7 +61,7 @@
   .tile img { height: 100%; width: auto; display: block;
               -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
               mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); }
-  .tile .label { font-size: 30px; font-weight: 500; padding: 0 20px; text-align: center; }
+  .tile .label { font-size: 26px; font-weight: 500; padding: 0 20px; text-align: center; }
   .tile.focus { transform: scale(1.1); }
   .tile.press { transform: scale(1.03); transition-duration: .12s; }
   /* Move mode: the tile lifts and follows the arrows. */
@@ -153,9 +153,9 @@
   </div>
   <div id="pills">
     <div class="pill round" data-action="search"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.6 5.6-1.4 1.4-5.6-5.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg></div>
-    <div class="pill" data-action="inputs"><svg viewBox="0 0 24 24"><path d="M8 2h8v6h2v6a6 6 0 0 1-5 5.9V22h-2v-2.1A6 6 0 0 1 6 14V8h2V2zm2 2v4h4V4h-4z"/></svg>Inputs</div>
+    <div class="pill" data-action="inputs"><svg viewBox="0 0 24 24"><path d="M8 2h8v6h2v6a6 6 0 0 1-5 5.9V22h-2v-2.1A6 6 0 0 1 6 14V8h2V2zm2 2v4h4V4h-4z"/></svg>Entrées</div>
     <div class="pill" data-action="network" id="netPill"><svg viewBox="0 0 24 24"><path d="M12 18.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM12 13c2.3 0 4.4.9 6 2.4l-1.7 1.7A6.2 6.2 0 0 0 12 15.4c-1.7 0-3.2.6-4.3 1.7L6 15.4A8.6 8.6 0 0 1 12 13zm0-5c3.7 0 7.1 1.5 9.6 3.9l-1.7 1.7A11.2 11.2 0 0 0 12 10.4c-3 0-5.8 1.2-7.9 3.2l-1.7-1.7C4.9 9.5 8.3 8 12 8zm0-5c5.1 0 9.8 2 13.2 5.4l-1.7 1.7A16.3 16.3 0 0 0 12 5.4C7.5 5.4 3.4 7.2.5 10.1L-1.2 8.4C2.2 5 6.9 3 12 3z" transform="scale(.92) translate(1 0)"/></svg><span id="netLabel">Wi-Fi</span></div>
-    <div class="pill" data-action="settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Settings</div>
+    <div class="pill" data-action="settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5L19.4 13zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Paramètres</div>
     <div class="pill" data-action="vidaa"><svg viewBox="0 0 24 24"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3L12 3z"/></svg>VIDAA</div>
   </div>
 </div>
@@ -172,23 +172,23 @@
 <div id="scrim"></div>
 <div id="menu"></div>
 <div id="browser">
-  <div class="label" style="left:186px;top:66px">Search with Brave</div>
+  <div class="label" style="left:186px;top:66px">Rechercher avec Brave</div>
   <div id="field"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.6 5.6-1.4 1.4-5.6-5.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg><span id="query"></span><span id="caret"></span></div>
   <div id="keys"></div>
   <div class="label" id="suggestLabel" style="left:1348px;top:282px"></div>
   <div id="suggest" style="position:absolute;left:1320px;top:326px;width:440px"></div>
-  <div class="label" style="left:186px;top:828px">Quick links</div>
+  <div class="label" style="left:186px;top:828px">Liens rapides</div>
   <div id="links"></div>
-  <div class="hint">Pages open in the TV Browser, where the remote moves a pointer. To come back, press Home and open the Home tile.</div>
+  <div class="hint">Les pages s’ouvrent dans le navigateur de la TV, où la télécommande déplace un pointeur. Pour revenir, appuyez sur Accueil puis ouvrez la tuile Home.</div>
 </div>
 <div id="toast"></div>
 
 <script>
 (function () {
   'use strict';
-  var COLS = 4, PITCH = 423, TILE_W = 360, TILE_H = 202, LEFT = 145;
-  var DOCK_TOP = 698, BAND_PAD = 28, GRID_TOP = DOCK_TOP + 342, ROW_PITCH = 270;
-  var GRID_SHIFT = -305;   // how far the rail slides up when focus leaves the dock
+  var COLS = 5, PITCH = 336, TILE_W = 286, TILE_H = 160, LEFT = 145;
+  var DOCK_TOP = 698, BAND_PAD = 28, GRID_TOP = DOCK_TOP + 300, ROW_PITCH = 228;
+  var GRID_SHIFT = -263;   // how far the rail slides up when focus leaves the dock
 
   // Two modes. With the helper (/api/state answers), it launches any app over the TV's remote-control channel.
   // Static (apps.json, ?static=1 to force): it opens web apps by loading their address, which needs nothing but
@@ -199,8 +199,9 @@
   var $ = function (id) { return document.getElementById(id); };
 
   // ---------- clock, date, greeting ----------
-  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var DAYS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  var MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  var MONTHS_SHORT = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
   var lastMinute = -1;
   function tick() {
     var d = new Date();
@@ -212,10 +213,10 @@
     // The date shortens (Wed, then Sep) only when it would run under the pills.
     var day = DAYS[d.getDay()], month = MONTHS[d.getMonth()], pills = $('pills');
     for (var fit = 0; fit < 3; fit++) {
-      $('date').innerHTML = (fit ? day.slice(0, 3) : day) + '&nbsp;&nbsp;' + d.getDate() + ' ' + (fit > 1 ? month.slice(0, 3) : month);
+      $('date').innerHTML = (fit ? day.slice(0, 3) + '.' : day) + '&nbsp;&nbsp;' + (d.getDate() === 1 ? '1er' : d.getDate()) + ' ' + (fit > 1 ? MONTHS_SHORT[d.getMonth()] : month);
       if (!pills.offsetWidth || $('date').getBoundingClientRect().right + 24 <= pills.getBoundingClientRect().left) break;
     }
-    var g = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+    var g = h < 18 ? 'Bonjour' : 'Bonsoir';
     $('greeting').textContent = state.greetingName ? g + ', ' + state.greetingName : g;
   }
 
@@ -413,7 +414,7 @@
       row.className = 'row'; row.textContent = s.name;
       box.appendChild(row);
     });
-    if (!box.children.length) { toast('No inputs found'); return; }
+    if (!box.children.length) { toast('Aucune entrée trouvée'); return; }
     focus.area = 'inputs'; focus.input = 0;
     renderInputs();
   }
@@ -438,10 +439,10 @@
     var app = focused();
     if (!app) return;
     menu.app = app; menu.kind = 'tile';
-    var items = [{ label: 'Move', act: 'move' }, { label: 'Remove from Home', act: 'remove' }];
-    if (orderSaved()) items.push({ label: 'Reset the order', act: 'reset-order' });
-    if (state.removedCount) items.push({ label: 'Restore removed apps (' + state.removedCount + ')', act: 'restore' });
-    items.push({ label: 'Cancel', act: 'cancel' });
+    var items = [{ label: 'Déplacer', act: 'move' }, { label: 'Retirer de l’accueil', act: 'remove' }];
+    if (orderSaved()) items.push({ label: 'Rétablir l’ordre d’origine', act: 'reset-order' });
+    if (state.removedCount) items.push({ label: 'Restaurer les applications retirées (' + state.removedCount + ')', act: 'restore' });
+    items.push({ label: 'Annuler', act: 'cancel' });
     showMenu(app.name, items);
   }
 
@@ -454,10 +455,10 @@
   function openVidaaMenu() {
     menu.kind = 'vidaa';
     var on = takeoverKnown();
-    showMenu('Automatic Home is ' + (on ? 'on' : 'off'), on
-      ? [{ label: 'Switch to VIDAA Home (turns automatic Home off)', act: 'vidaa-off' }, { label: 'Cancel', act: 'cancel' }]
-      : [{ label: 'Turn automatic Home back on', act: 'takeover-on' }, { label: 'Go to VIDAA Home', act: 'vidaa-home' },
-         { label: 'Cancel', act: 'cancel' }]);
+    showMenu('Accueil automatique : ' + (on ? 'activé' : 'désactivé'), on
+      ? [{ label: 'Passer à l’accueil VIDAA (désactive l’accueil auto)', act: 'vidaa-off' }, { label: 'Annuler', act: 'cancel' }]
+      : [{ label: 'Réactiver l’accueil automatique', act: 'takeover-on' }, { label: 'Aller à l’accueil VIDAA', act: 'vidaa-home' },
+         { label: 'Annuler', act: 'cancel' }]);
   }
   function renderMenu() {
     var box = $('menu'), rows = box.querySelectorAll('.row');
@@ -487,9 +488,9 @@
       start(state.loaded);
     } else {
       post('/api/remove', it.act === 'restore' ? { restore_all: true } : { appId: app.appId, removed: true })
-        .then(function () { return load('/api/state'); }).then(start, function () { toast('Cannot reach the helper'); });
+        .then(function () { return load('/api/state'); }).then(start, function () { toast('Le relais est injoignable'); });
     }
-    if (it.act === 'remove') toast(app.name + ' removed from Home. It is still installed on the TV.');
+    if (it.act === 'remove') toast(app.name + ' n’est plus sur l’accueil. L’appli reste installée sur la TV.');
   }
 
   // ---------- arranging tiles: hold OK → Move, arrows carry the tile (the first four are the dock), OK drops it ----------
@@ -501,7 +502,7 @@
     moving.from = focus.index; moving.order = state.apps.slice();
     focus.area = 'move';
     render(); tiles[focus.index].classList.add('moving');
-    toast('Use the arrows to move ' + state.apps[focus.index].name + ', then OK to place it. Back cancels.');
+    toast('Déplacez ' + state.apps[focus.index].name + ' avec les flèches, puis OK pour valider. Retour pour annuler.');
   }
   function moveKey(dx, dy) {
     var i = focus.index, dock = Math.min(state.dockSize, state.apps.length);
@@ -521,14 +522,14 @@
   }
   function saveOrder(ids) {
     if (!state.static) {
-      post('/api/order', { order: ids }).then(function () { return load('/api/state'); }).then(start, function () { toast('Cannot reach the helper'); });
+      post('/api/order', { order: ids }).then(function () { return load('/api/state'); }).then(start, function () { toast('Le relais est injoignable'); });
     } else {
       setLocalOrder(ids);
       start(state.loaded);
       // Keep the helper's copy the same, so the screen it opens by itself shows this order too.
       if (state.helper) viaHelper('order=' + encodeURIComponent(ids ? ids.join(',') : 'default'));
     }
-    toast(ids ? 'Saved. Your tiles stay in this order.' : 'Back to the original order.');
+    toast(ids ? 'Enregistré. Vos tuiles gardent cet ordre.' : 'Ordre d’origine rétabli.');
   }
 
   function activate() {
@@ -569,8 +570,8 @@
       return;
     }
     post('/api/launch', { appId: app.appId }).then(function (r) {
-      if (!r.ok) toast('Could not open ' + app.name + (r.error ? ': ' + r.error : ''));
-    }, function () { toast('Cannot reach the helper, so ' + app.name + ' did not open'); });
+      if (!r.ok) toast('Impossible d’ouvrir ' + app.name + (r.error ? ' : ' + r.error : ''));
+    }, function () { toast('Le relais est injoignable, ' + app.name + ' n’a pas pu s’ouvrir'); });
   }
 
   // A tap on OK opens the tile; holding it opens the tile menu. Activation waits for keyup, or for a short timer
@@ -631,16 +632,16 @@
   // A search opens in the TV Browser through the helper: a page opened as an app (this one) gets only arrow-key
   // focus, which can't click around a website, and the TV Browser has a pointer. Without a helper the page goes there itself.
   var BRAVE = 'https://search.brave.com/search?q=%s';
-  var LINKS = [{ name: 'Brave Search', url: 'https://search.brave.com/' }, { name: 'Wikipedia', url: 'https://www.wikipedia.org/' },
-               { name: 'News24', url: 'https://www.news24.com/' }, { name: 'BBC News', url: 'https://www.bbc.com/news' },
-               { name: 'Weather', url: 'https://search.brave.com/search?q=weather' }];
+  var LINKS = [{ name: 'Brave Search', url: 'https://search.brave.com/' }, { name: 'Wikipédia', url: 'https://fr.wikipedia.org/' },
+               { name: 'Le Monde', url: 'https://www.lemonde.fr/' }, { name: 'franceinfo', url: 'https://www.francetvinfo.fr/' },
+               { name: 'Météo-France', url: 'https://meteofrance.com/' }];
   var KEY_UNIT = 112, KEY_LEFT = 160, KEY_TOP = 280, KEY_PITCH = 100;
   var KEY_ROWS = ['1234567890', 'qwertyuiop', 'asdfghjkl-', 'zxcvbnm./'].map(function (r) {
     return r.split('').map(function (c) { return { label: c, ch: c, w: 1 }; });
   });
   KEY_ROWS[3].push({ label: '.com', ch: '.com', w: 1, word: true });
-  KEY_ROWS.push([{ label: 'Space', ch: ' ', w: 3, word: true }, { label: 'Delete', act: 'del', w: 2, word: true },
-                 { label: 'Clear', act: 'clear', w: 2, word: true }, { label: 'Search', act: 'go', w: 3, word: true }]);
+  KEY_ROWS.push([{ label: 'Espace', ch: ' ', w: 3, word: true }, { label: 'Effacer', act: 'del', w: 2, word: true },
+                 { label: 'Tout effacer', act: 'clear', w: 2, word: true }, { label: 'Rechercher', act: 'go', w: 3, word: true }]);
   var browser = { open: false, q: '', area: 'keys', row: 1, col: 0, unit: 0, s: 0, l: 0, list: [], kind: 'recent', built: false };
 
   function recent() { try { return JSON.parse(localStorage.getItem('cyt-recent') || '[]'); } catch (e) { return []; } }
@@ -674,7 +675,7 @@
   function renderBrowser() {
     $('browser').classList.toggle('open', browser.open);
     var q = browser.q;
-    $('query').textContent = q ? (q.length > 52 ? '…' + q.slice(-51) : q) : 'Search or type a web address';
+    $('query').textContent = q ? (q.length > 52 ? '…' + q.slice(-51) : q) : 'Recherchez ou saisissez une adresse web';
     $('query').classList.toggle('empty', !q);
     KEY_ROWS.forEach(function (row, r) {
       row.forEach(function (k, c) { k.el.classList.toggle('focus', browser.area === 'keys' && r === browser.row && c === browser.col); });
@@ -686,7 +687,7 @@
       r.className = 'row' + (browser.area === 'suggest' && i === browser.s ? ' focus' : '');
       r.textContent = text; box.appendChild(r);
     });
-    $('suggestLabel').textContent = !browser.list.length ? '' : browser.kind === 'recent' ? 'Recent' : 'Suggestions';
+    $('suggestLabel').textContent = !browser.list.length ? '' : browser.kind === 'recent' ? 'Récentes' : 'Suggestions';
     var chips = $('links').children;
     for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('focus', browser.area === 'links' && i === browser.l);
   }
@@ -734,14 +735,14 @@
     closeBrowser();
     if (!state.static) {
       post('/api/browse', { url: url }).then(function (r) {
-        if (!r.ok) toast('Could not open the TV Browser' + (r.error ? ': ' + r.error : ''));
-      }, function () { toast('Cannot reach the helper, so the TV Browser did not open'); });
+        if (!r.ok) toast('Impossible d’ouvrir le navigateur de la TV' + (r.error ? ' : ' + r.error : ''));
+      }, function () { toast('Le relais est injoignable, le navigateur de la TV n’a pas pu s’ouvrir'); });
     } else if (state.helper) viaHelper('browse=' + encodeURIComponent(url));
     else setTimeout(function () { location.href = url; }, 120);
   }
   function search(text) {
     text = text.replace(/^\s+|\s+$/g, '');
-    if (!text) { toast('Type something to search for'); return; }
+    if (!text) { toast('Saisissez une recherche'); return; }
     remember(text);
     openPage(addressFor(text));
   }
@@ -813,7 +814,7 @@
   state.helper = helperArg && /^https?:\/\//.test(decodeURIComponent(helperArg[1])) ? decodeURIComponent(helperArg[1]).replace(/\/+$/, '') : '';
 
   var PAGES = [{ appId: 'cyt-yt', name: 'YouTube', page: '/yt/', icon: 'pages/yt.png' },
-               { appId: 'cyt-tv', name: 'Live TV', page: '/livetv/', icon: 'pages/livetv.png' }];
+               { appId: 'cyt-tv', name: 'TV en direct', page: '/livetv/', icon: 'pages/livetv.png' }];
   function start(s) {
     state.loaded = s;
     var apps = s.apps || [], dockSize = s.dock_size;
@@ -853,7 +854,7 @@
   }
   function startStatic() {
     state.static = true;
-    load('apps.json').then(start, function () { toast('Could not load the app list'); });
+    load('apps.json').then(start, function () { toast('Impossible de charger la liste des applications'); });
   }
   if (/[?&]static=1/.test(location.search)) startStatic();
   else load('/api/state').then(start, startStatic);

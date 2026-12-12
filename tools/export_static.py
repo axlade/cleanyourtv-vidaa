@@ -83,10 +83,10 @@ def main():
 
     out = []
     for a in keep:
-        entry = {"appId": str(a["appId"]), "name": a.get("name", "").replace("▶", "").split(" : ")[0].strip(),
+        entry = {"appId": str(a["appId"]), "name": CONFIG.get("rename", {}).get(str(a["appId"])) or a.get("name", "").replace("▶", "").split(" : ")[0].strip(),
                  "icon": icon_url(a)}
         if str(a["appId"]) in browser_ids:
-            entry.update(name="Browser", native=True, browser=True)
+            entry.update(name="Navigateur", native=True, browser=True)
         elif str(a["appId"]) in native:
             entry["native"] = True
         elif str(a["appId"]) in helper_first:

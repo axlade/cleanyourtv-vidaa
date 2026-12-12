@@ -254,7 +254,7 @@ class LiveTV:
                 self.log(f"Live TV language {lang}: {e}")
         order = {c: i for i, c in enumerate(CATEGORY_ORDER)}
         for cat in sorted(by_cat, key=lambda c: (order.get(c, len(order)), c)):
-            groups.append({"name": "Other" if cat == "Undefined" else cat, "channels": by_cat[cat]})
+            groups.append({"name": "Autres" if cat == "Undefined" else cat, "channels": by_cat[cat]})
         groups = [g for g in groups if g["channels"]]
         if groups:
             with self.lock:
