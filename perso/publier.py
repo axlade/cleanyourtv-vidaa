@@ -36,7 +36,8 @@ def main():
         run("git", "init", "-q", "-b", "main", cwd=SITE)
         run("git", "remote", "add", "origin", REMOTE, cwd=SITE)
     else:
-        # GitHub ajoute fonds.json chaque matin (.github/workflows/fonds.yml) : repartir de sa version.
+        # GitHub réécrit fonds.json chaque matin (.github/workflows/fonds.yml) : on garde toujours sa version.
+        subprocess.run(["git", "checkout", "--", "fonds.json"], cwd=SITE, capture_output=True)
         run("git", "pull", "-q", "--rebase", "--autostash", "origin", "main", cwd=SITE)
     for name in FILES:
         dest = SITE / name
@@ -47,12 +48,16 @@ def main():
         "# tv-accueil\n\nMon écran d'accueil pour une télé Hisense VIDAA, fait avec "
         "[cleanyourtv-vidaa](https://github.com/gilbertmsipha/cleanyourtv-vidaa) (MIT), traduit en français.\n"
         "La télé l'ouvre depuis sa tuile « Home ». Police Outfit : SIL Open Font License (`fonts/OFL.txt`).\n\n"
-        "Le fond montre une image de série. Chaque matin, `.github/workflows/fonds.yml` écrit `fonds.json` "
+        "Le fond montre une image de série de l'appli sélectionnée. Chaque matin, `.github/workflows/fonds.yml` écrit `fonds.json` "
         "depuis [TVmaze](https://www.tvmaze.com/api) (sans compte, données CC BY-SA), ou depuis TMDB si le secret "
         "`TMDB_TOKEN` existe ; les images restent chez eux.\n",
         encoding="utf-8")
 
-    # 3. Publier s'il y a du changement.
+    # 3. Publier s'il y a du changement, jamais un fichier resté en conflit.
+    for f in SITE.rglob("*"):
+        if f.is_file() and ".git" not in f.parts and f.suffix in (".json", ".html", ".md", ".py", ".yml"):
+            if "\n<<<<<<< " in "\n" + f.read_text(encoding="utf-8", errors="ignore"):
+                sys.exit(f"Conflit Git non résolu dans {f.relative_to(SITE)} : rien n'est publié.")
     run("git", "add", "-A", cwd=SITE)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=SITE).returncode == 0:
         print("Rien de nouveau à publier.")
