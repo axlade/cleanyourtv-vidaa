@@ -77,6 +77,10 @@ PAGES = [{"appId": "cyt-yt", "name": "YouTube", "page": "/yt/", "icon": "/pages/
          {"appId": "cyt-tv", "name": "TV en direct", "page": "/livetv/", "icon": "/pages/livetv.png"}]
 
 
+STATE_TOPIC = "/remoteapp/mobile/broadcast/ui_service/state"
+LAST_OPEN = [0.0]   # when the launcher was last opened, so the two ways of noticing VIDAA's home don't both open it
+
+
 class TvLink:
     """One long-lived MQTT connection to the TV, reopened when it drops or the token is refreshed."""
 
@@ -104,7 +108,17 @@ class TvLink:
                     continue
                 raise ConnectionError("the TV is not reachable (is it on?)")
             if rc == 0:
-                sess.subscribe([sess.topics["applist_reply"], sess.topics["mobile"] + "ui_service/data/sourcelist"])
+                HOME_WATCH.connected_at = time.time()
+                sess.subscribe([sess.topics["applist_reply"], sess.topics["mobile"] + "ui_service/data/sourcelist", STATE_TOPIC])
+                # Some firmware (VIDAA 09.60) announces what is on screen on this topic, VIDAA's home included:
+                # hand those messages to the home watch, which reopens the launcher when a web app such as Canal+ closes.
+                original = sess.client.on_message
+
+                def on_message(c, u, msg, original=original):
+                    original(c, u, msg)
+                    if msg.topic == STATE_TOPIC:
+                        threading.Thread(target=HOME_WATCH.tv_state, args=(msg.payload,), daemon=True).start()
+                sess.client.on_message = on_message
                 self.sess, self.token = sess, session.access_token
                 log("connected to the TV")
                 return sess
@@ -709,6 +723,8 @@ class Handler(SimpleHTTPRequestHandler):
                 log("opened the TV Browser via /go")
             elif query.get("key") in ALLOWED_KEYS:
                 # Menus open over the launcher, so go straight back to it (Home leaves the browser hidden, so it stays).
+                if query["key"] == "KEY_HOME":
+                    HOME_WATCH.vidaa_until = time.time() + 20
                 TV.send_key(query["key"])
                 log(f"sent {query['key']} via /go")
                 text, wait = "", 300
@@ -759,6 +775,8 @@ setTimeout(function () {{ if (document.visibilityState === 'visible') location.r
                 if key not in ALLOWED_KEYS:
                     self._json(400, {"ok": False, "error": "key not allowed"})
                     return
+                if key == "KEY_HOME":
+                    HOME_WATCH.vidaa_until = time.time() + 20
                 TV.send_key(key)
                 self._json(200, {"ok": True})
                 return
@@ -863,6 +881,8 @@ class HomeWatch(threading.Thread):
         self.dial = (None, None)   # (TV host, DIAL apps URL)
         self.open_apps: set = set()
         self.starting: dict = {}    # app -> until when it counts as open while it starts
+        self.connected_at = 0.0     # when the connection to the TV was last opened
+        self.vidaa_until = 0.0      # VIDAA's home was asked for (launcher's VIDAA menu): leave it alone until then
 
     def dial_base(self, host: str) -> str:
         if self.dial[0] != host:
@@ -912,10 +932,41 @@ class HomeWatch(threading.Thread):
         except Exception:
             pass
 
+    def tv_state(self, raw):
+        """A message on STATE_TOPIC: {"statetype":"app",...} when an app comes up, {"statetype":"remote_launcher"} when
+        VIDAA's own home does: after a web app (Canal+, Disney+...) or the TV Browser closes, or the remote's Home key.
+        Web apps opened by the hosted launcher run in its own tile, so the TV cannot tell those apart: bring the launcher
+        back either way. Not when the launcher itself asked for VIDAA's home (its VIDAA menu), nor when switched off
+        (takeover_on_vidaa_home in config.json, or the VIDAA menu: takeover_on())."""
+        try:
+            state = json.loads(raw.decode("utf-8", "replace") if isinstance(raw, bytes) else raw)
+        except ValueError:
+            return
+        if not isinstance(state, dict):
+            return
+        kind = state.get("statetype")
+        if kind == "app":
+            log(f"on screen: {state.get('name')} ({state.get('appId')})")
+            return
+        if kind != "remote_launcher":
+            return
+        log("on screen: VIDAA's home")
+        # On each new connection the TV first says "VIDAA's home" whatever is on screen: not a change.
+        if time.time() - self.connected_at < 4 or time.time() < self.vidaa_until:
+            return
+        if not CONFIG.get("takeover_on_vidaa_home", True):
+            return
+        time.sleep(1.5)   # the TV may say this while it switches off: only a TV still on gets the launcher
+        if self.tv_up(client.Session.load().host):
+            self.open_launcher("back on VIDAA's home")
+
     @staticmethod
     def open_launcher(why: str):
         if not takeover_on():
             return
+        if time.time() - LAST_OPEN[0] < 4:
+            return
+        LAST_OPEN[0] = time.time()
         state_path = DATA / "helper_state.json"
         state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
         TV.launch({"appId": state.get("tile", "cythome"), "name": "Home",
@@ -1013,7 +1064,7 @@ def main():
     threading.Thread(target=YT.home, daemon=True).start()          # warm the YouTube start screen
     threading.Thread(target=keep_ytdlp_fresh, daemon=True).start()
     log("home takeover " + ("on" if takeover_on() else "off (VIDAA's own home)") +
-        ": the launcher opens when the TV comes on or Netflix, YouTube or Prime Video closes")
+        ": the launcher opens when the TV comes on, an app closes or VIDAA's home comes up")
     port = int(CONFIG.get("port", 8765))
     # On Windows, address reuse lets a second helper share the port with one still running; fail instead.
     ThreadingHTTPServer.allow_reuse_address = os.name != "nt"

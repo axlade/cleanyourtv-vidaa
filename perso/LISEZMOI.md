@@ -4,6 +4,7 @@ Copie de [cleanyourtv-vidaa](https://github.com/gilbertmsipha/cleanyourtv-vidaa)
 
 - l'accueil, l'écran YouTube et la TV en direct **en français** (date, « Bonjour / Bonsoir », menus, messages) ;
 - un **dock de 5 applis** (Netflix · YouTube sans pub · Prime Video · Disney+ · Canal+) et une grille de 5 colonnes ;
+- **retour automatique sur l'accueil** : quand la télé repasse sur l'accueil VIDAA (en quittant Canal+, Disney+, TF1+…, ou avec la touche Home), le relais rouvre l'accueil. La télé l'annonce sur le sujet MQTT `/remoteapp/mobile/broadcast/ui_service/state` (`{"statetype":"remote_launcher"}`). Pour aller sur VIDAA : bouton « VIDAA » en haut de l'accueil → « Aller à l'accueil VIDAA ». Pour couper ce retour seul : `"takeover_on_vidaa_home": false` dans `config.json` ;
 - la page publiée sur GitHub Pages : https://axlade.github.io/tv-accueil/ (dépôt `axlade/tv-accueil`).
 
 Testé sur une Hisense 43A7LE, VIDAA, firmware 09.6010.260707, décembre 2026.
