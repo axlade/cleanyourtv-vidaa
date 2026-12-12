@@ -1,0 +1,36 @@
+{
+  "tv_name": "TV Salon",
+  "port": 8765,
+  "allowed_clients": ["127.0.0.1"],
+  "sidee_dir": "../sidee",
+  "launcher_url": "https://axlade.github.io/tv-accueil/",
+  "tile_icon": "https://axlade.github.io/tv-accueil/tile.jpg",
+  "launcher_origins": ["https://axlade.github.io"],
+  "dock": ["1", "cyt-yt", "2", "295", "313"],
+  "helper_dock": ["1", "cyt-yt", "2", "295", "313"],
+  "static_dock": ["295", "313", "3", "1947", "2256"],
+  "native_apps": ["1", "2", "3", "284", "2387", "16", "164", "15", "2181", "184", "2368"],
+  "web_urls": {"3": "https://www.youtube.com/tv"},
+  "prefer_native_with_helper": ["3"],
+  "hidden": ["166", "2562"],
+  "rename": {"3": "YouTube (appli)", "284": "Chaînes TV", "2256": "Spotify", "173": "Pluto TV", "2584": "Xbox Cloud"},
+  "browser": {
+    "search": "https://search.brave.com/search?q=%s",
+    "region": "fr-fr",
+    "links": [
+      {"name": "Brave Search", "url": "https://search.brave.com/"},
+      {"name": "Wikipédia", "url": "https://fr.wikipedia.org/"},
+      {"name": "Le Monde", "url": "https://www.lemonde.fr/"},
+      {"name": "franceinfo", "url": "https://www.francetvinfo.fr/"},
+      {"name": "Météo-France", "url": "https://meteofrance.com/"}
+    ]
+  },
+  "youtube": {"max_height": 2160, "home_searches": ["clips musicaux tendance", "actualités du jour", "humour"]},
+  "livetv": {"countries": [{"name": "France", "code": "fr"}], "languages": ["fra"]},
+  "greeting_name": "",
+  "clock_24h": true,
+  "home_takeover": true,
+  "takeover_on_power_on": true,
+  "power_on_delay_seconds": 5,
+  "app_list_refresh_minutes": 5
+}
