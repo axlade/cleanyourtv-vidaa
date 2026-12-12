@@ -35,6 +35,9 @@ def main():
         SITE.mkdir(exist_ok=True)
         run("git", "init", "-q", "-b", "main", cwd=SITE)
         run("git", "remote", "add", "origin", REMOTE, cwd=SITE)
+    else:
+        # GitHub ajoute fonds.json chaque matin (.github/workflows/fonds.yml) : repartir de sa version.
+        run("git", "pull", "-q", "--rebase", "origin", "main", cwd=SITE)
     for name in FILES:
         dest = SITE / name
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -43,7 +46,10 @@ def main():
     (SITE / "README.md").write_text(
         "# tv-accueil\n\nMon écran d'accueil pour une télé Hisense VIDAA, fait avec "
         "[cleanyourtv-vidaa](https://github.com/gilbertmsipha/cleanyourtv-vidaa) (MIT), traduit en français.\n"
-        "La télé l'ouvre depuis sa tuile « Home ». Police Outfit : SIL Open Font License (`fonts/OFL.txt`).\n",
+        "La télé l'ouvre depuis sa tuile « Home ». Police Outfit : SIL Open Font License (`fonts/OFL.txt`).\n\n"
+        "Le fond montre un film ou une série du moment. Chaque matin, `.github/workflows/fonds.yml` écrit `fonds.json` "
+        "avec la clé du secret `TMDB_TOKEN` ; les images restent chez TMDB.\n"
+        "This product uses the TMDB API but is not endorsed or certified by TMDB.\n",
         encoding="utf-8")
 
     # 3. Publier s'il y a du changement.

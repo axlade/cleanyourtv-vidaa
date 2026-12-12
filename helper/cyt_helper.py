@@ -547,7 +547,10 @@ class Handler(SimpleHTTPRequestHandler):
                              "greeting_name": CONFIG.get("greeting_name", ""),
                              "clock_24h": CONFIG.get("clock_24h", False), "sources": SOURCES.get(),
                              "removed_count": len(APPS.removed()), "takeover": takeover_on(), "browser": BROWSER,
-                             "order_saved": bool(APPS.order())})
+                             "order_saved": bool(APPS.order()),
+                             # The film or series pictures behind the launcher: fonds.json next to the hosted page.
+                             "backgrounds_url": CONFIG.get("backgrounds_url") or (
+                                 CONFIG["launcher_url"].rstrip("/") + "/fonds.json" if CONFIG.get("launcher_url") else "")})
             return
         if path == "/api/suggest":
             query = parse_qs(urlsplit(self.path).query)
